@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no">
 <head>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAA4ElEQVR42u3bsQ3CMBAF0MyREUCCASjoU1EzAwtAwx6ZgJVoqdiAMtSkSGLZSUzyLP32dPcKy7bkomit/f3aLDlF3wIAYGUAsQU3ZTlrokEAAADwVwOnBgEAAEBagGd9GTUAAADIC2DsgUNBAAAAMC/Artz+JHbAvnoAAACwCQIAAGA6gHZCG36cq86E1pv9VRgAgJUDxIJMPTAAAADiAN6nY9YBAABAWoDUDTafV2emBgEAAAAAAAAADL/c5H4QCr08AQAAAAAAAACG51Ddss7oL0IAACwMwM9RAABWDfAFhdeuLod1gEkAAAAASUVORK5CYII=">
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <title>مكتبي البكسل</title>
 <meta name="claude:search" content="مكتب بكسل وألعاب مع الأصحاب، pixel art office and party games in Arabic and English. Walk a small character around a cozy office, join friends by room code with voice, camera, screen sharing and chat rooms, and play Mafia, draw and guess, odd one out, a quiz, XO and a truth wheel. The Island is a survival game: chop wood, keep the fire alive, craft tools and hide from a night monster. Coins buy clothes, pets and powers.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1709,7 +1710,7 @@ const HALLS=[['الديوانية','The diwaniya'],['غرفة السوالف','C
 let hallWait=0,probe=null;
 const hallBtns=HALLS.map((h,k)=>{const b=document.createElement('button'),a=document.createElement('span'),c=document.createElement('b');b.type='button';b.className='hall';b.append(a,c);b.onclick=()=>joinHall(k+1);$('halls').append(b);return{b,a,c}});
 function hallUI(){hallBtns.forEach(({b,a,c},k)=>{const i=k+1,here=net?.hall===i&&net.live,n=here?others().length+1:hallN[i];a.textContent=hallName(i);c.textContent=n===undefined?'…':n?N(n)+bt(' داخل',' inside'):bt('فاضية','Empty');b.classList.toggle('go',!!here)})}
-function joinHall(i){wake();if(net?.hall===i&&net.live)return enter();clearTimeout(hallWait);if(net)leave('');connect(hallId(i),i)}
+function joinHall(i){wake();if(net?.hall===i&&net.live)return enter();clearTimeout(hallWait);if(net)leave('');connect(hallId(i),i,hallN[i]===0)}
 function askHalls(){const p=probe;if(!p?.open)return;HALLS.forEach((h,k)=>{const i=k+1;if(net?.hall===i)return;const c=p.connect(PRE+hallId(i),{serialization:'json',reliable:true,metadata:{probe:true}});if(!c)return;c.on('data',m=>{if(m?.k==='count'){hallN[i]=num(m.n,1,MAX);hallUI()}c.close()});setTimeout(()=>c.close(),5000)})}
 function countHalls(){if(window.claude||!window.Peer)return;if(probe&&!probe.destroyed)return askHalls();probe=new Peer();probe.on('open',askHalls);probe.on('error',e=>{const m=/m7d-hall(\d)/.exec(e.message||'');if(e.type==='peer-unavailable'&&m){hallN[+m[1]]=0;hallUI()}})}
 setInterval(()=>{if(!$('play').open){probe?.destroy();probe=null;return}hallUI();countHalls()},5000);
