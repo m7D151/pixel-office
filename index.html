@@ -59,7 +59,9 @@ nav{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:
 #mm{position:absolute;bottom:66px;inset-inline-end:10px;z-index:3;width:150px;background:var(--ink);border:3px solid var(--ink);box-shadow:0 0 0 3px #a9693a}
 #mm[data-s="1"]{width:min(280px,calc(100% - 20px))}#mm[data-s="2"]{width:min(540px,calc(100% - 20px),calc((100vh - 240px) * 1.53))}
 #mm[hidden],#mmshow[hidden]{display:none}
-#mm .mmbar{display:flex;gap:3px;direction:ltr;justify-content:flex-end;padding:2px}#mm .mmbar button{font-size:18px;line-height:1;min-width:34px;min-height:30px;padding:0}
+#mm .mmbar{display:flex;gap:3px;direction:ltr;justify-content:flex-end;padding:2px}#mm .mmbar button{font-size:18px;line-height:1;min-width:28px;min-height:30px;padding:0}#mm[data-s="1"] .mmbar button,#mm[data-s="2"] .mmbar button{min-width:36px}
+#mm{user-select:none;-webkit-user-select:none}#mm .mmbar{align-items:center;cursor:move;touch-action:none}#mmgrip{flex:1;text-align:left;padding-left:3px;font-size:20px;line-height:1;color:var(--paper)}
+#mm:not(.locked) #mmc{touch-action:none}#mm.locked .mmbar{cursor:default}#mm.locked #mmgrip{visibility:hidden}
 #mm .map{position:relative;direction:ltr}#mmc{display:block;width:100%;aspect-ratio:320/208;image-rendering:pixelated;touch-action:manipulation;cursor:pointer}
 #mm .spot{position:absolute;transform:translate(-50%,-50%);font-size:13px;line-height:1.2;min-height:0;padding:1px 4px;white-space:nowrap;border-width:2px;box-shadow:none}#mm[data-s="2"] .spot{font-size:17px}
 #mmshow{position:absolute;bottom:66px;inset-inline-end:10px;z-index:3}
@@ -209,7 +211,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 <section id="home" aria-label="شاشة البداية"><canvas id="out" aria-hidden="true"></canvas><div id="menu"><div id="sign"><canvas id="logo" width="24" height="24" aria-hidden="true"></canvas><h2>مكتبي البكسل</h2></div>
 <button data-open="play">بدء</button><button data-open="online">المتصلين</button><button data-open="settings">الإعدادات</button><button data-open="news">التحديثات</button></div></section>
 <header><h1>مكتبي البكسل</h1><button id="tohome">الرئيسية</button><button data-open="settings">الإعدادات</button><span class="coins"></span><span id="left"></span><span id="now"></span></header>
-<main id="stage"><canvas id="view" role="img" aria-label="مكتب بكسل فيه شخصيتك وزملاء وقطة. اضغط على أي مكان عشان تمشي له."></canvas><div id="live" hidden><button class="live" data-mic>المايك</button><button class="live" data-cam>الكام</button><button class="live" data-share>شارك الشاشة</button></div><button id="back2" hidden data-en="Back to the game">ارجع للعبة</button><button id="back" hidden>ارجع للمافيا</button><div id="dock" hidden><video muted autoplay playsinline></video><div><span></span><button id="dockbig">كبّر</button><button id="dockhide">إخفاء</button></div></div><button id="near" hidden></button><button id="navbtn" aria-label="القائمة" aria-expanded="false" aria-controls="tools">▲</button><div id="mm"><div class="mmbar"><button id="mmless" aria-label="صغّر الخريطة">−</button><button id="mmmore" aria-label="كبّر الخريطة">+</button><button id="mmhide" aria-label="أخفِ الخريطة">✕</button></div><div class="map"><canvas id="mmc" width="320" height="208" role="img" aria-label="خريطة المكتب"></canvas><button class="spot" data-spot="tv" data-en="Screen" style="left:52.5%;top:86%">الشاشة</button><button class="spot" data-spot="cinema" data-en="Cinema" style="left:9%;top:90%">السينما</button><button class="spot" data-spot="radio" data-en="Radio" style="left:62%;top:25%">الراديو</button></div></div><button id="mmshow" data-en="Map" hidden>الخريطة</button></main>
+<main id="stage"><canvas id="view" role="img" aria-label="مكتب بكسل فيه شخصيتك وزملاء وقطة. اضغط على أي مكان عشان تمشي له."></canvas><div id="live" hidden><button class="live" data-mic>المايك</button><button class="live" data-cam>الكام</button><button class="live" data-share>شارك الشاشة</button></div><button id="back2" hidden data-en="Back to the game">ارجع للعبة</button><button id="back" hidden>ارجع للمافيا</button><div id="dock" hidden><video muted autoplay playsinline></video><div><span></span><button id="dockbig">كبّر</button><button id="dockhide">إخفاء</button></div></div><button id="near" hidden></button><button id="navbtn" aria-label="القائمة" aria-expanded="false" aria-controls="tools">▲</button><div id="mm"><div class="mmbar"><span id="mmgrip" aria-hidden="true">✥</span><button id="mmlock" aria-pressed="false" aria-label="ثبّت الخريطة">🔓</button><button id="mmless" aria-label="صغّر الخريطة">−</button><button id="mmmore" aria-label="كبّر الخريطة">+</button><button id="mmhide" aria-label="أخفِ الخريطة">✕</button></div><div class="map"><canvas id="mmc" width="320" height="208" role="img" aria-label="خريطة المكتب"></canvas><button class="spot" data-spot="tv" data-en="Screen" style="left:52.5%;top:86%">الشاشة</button><button class="spot" data-spot="cinema" data-en="Cinema" style="left:9%;top:90%">السينما</button><button class="spot" data-spot="radio" data-en="Radio" style="left:62%;top:25%">الراديو</button></div></div><button id="mmshow" data-en="Map" hidden>الخريطة</button></main>
 <nav id="tools" aria-label="أدوات المكتب">
 <button data-open="games">الألعاب</button><button data-open="shop" data-en="Shop">المتجر</button><button data-go="hub">الشات</button><button id="tocine" data-en="Cinema">السينما</button><button data-open="tasks">المهام</button><button data-open="board">السبورة</button><button data-open="timer">المؤقت</button><button data-open="look">شخصيتي</button><button data-open="crew">اللاعبين</button><button data-open="pics">الصور</button><button data-open="tvd" data-en="Screen">الشاشة</button><button id="lamp">الإضاءة</button><button data-open="radio" data-en="Radio">الراديو</button>
 </nav>
@@ -1769,14 +1771,27 @@ $('tools').addEventListener('click',e=>{if(e.target.closest('button'))toolsMenu(
 cv.addEventListener('pointerdown',()=>toolsMenu(false));addEventListener('keydown',e=>{if(e.key==='Escape')toolsMenu(false)});
 
 /* ---------- mini map ---------- */
-function mmui(){const on=!S.mmOff,k=S.mm??0;$('mm').hidden=!on;$('mmshow').hidden=on;$('mm').dataset.s=k;$('mmless').disabled=k<=0;$('mmmore').disabled=k>=2}
+function mmui(){const on=!S.mmOff,k=S.mm??0;$('mm').hidden=!on;$('mmshow').hidden=on;$('mm').dataset.s=k;$('mm').classList.toggle('locked',!!S.mmLock);$('mmlock').textContent=S.mmLock?'🔒':'🔓';$('mmlock').setAttribute('aria-pressed',!!S.mmLock);mmPlace();$('mmless').disabled=k<=0;$('mmmore').disabled=k>=2}
 const mmSize=d=>{S.mm=Math.max(0,Math.min(2,(S.mm??0)+d));mmui();save()};
 $('mmless').onclick=()=>mmSize(-1);$('mmmore').onclick=()=>mmSize(1);
 $('mmhide').onclick=()=>{S.mmOff=true;mmui();save()};$('mmshow').onclick=()=>{S.mmOff=false;mmui();save()};
-$('mmc').onclick=e=>{wake();const r=$('mmc').getBoundingClientRect();tapAt((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)};
+// the place is kept as a share of the free space, so it stays on screen when the window or the map changes size
+function mmPlace(){const m=$('mm'),P=m.offsetParent,p=S.mmPos;if(!P||!p)return;const at=(v,room)=>Math.round(num(v,0,1)*Math.max(0,room))+'px';
+  m.style.inset='auto';m.style.left=at(p[0],P.clientWidth-m.offsetWidth);m.style.top=at(p[1],P.clientHeight-m.offsetHeight)}
+let mmDrag=null,mmMoved=0;
+$('mm').addEventListener('pointerdown',e=>{if(S.mmLock||e.button||e.target.closest('button'))return;const r=$('mm').getBoundingClientRect();mmDrag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,on:false}});
+addEventListener('pointermove',e=>{const d=mmDrag;if(!d||e.pointerId!==d.id)return;
+  if(!d.on){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return;d.on=true} // a small wobble is still a tap
+  const m=$('mm'),P=m.offsetParent;if(!P)return;const R=P.getBoundingClientRect(),share=(v,room)=>num(v/Math.max(1,room),0,1);
+  S.mmPos=[share(e.clientX-d.dx-R.left,P.clientWidth-m.offsetWidth),share(e.clientY-d.dy-R.top,P.clientHeight-m.offsetHeight)];mmPlace()});
+const mmDrop=e=>{const d=mmDrag;if(!d||e.pointerId!==d.id)return;mmDrag=null;if(!d.on)return;mmMoved=Date.now();save();mmRoom()};
+addEventListener('pointerup',mmDrop);addEventListener('pointercancel',mmDrop);addEventListener('resize',mmPlace);
+$('mmlock').onclick=()=>{S.mmLock=!S.mmLock;mmDrag=null;mmui();save()};
+$('mmc').onclick=e=>{if(Date.now()-mmMoved<300)return;wake();const r=$('mmc').getBoundingClientRect();tapAt((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)};
 for(const b of document.querySelectorAll('[data-spot]'))b.onclick=()=>{wake();goal=null;use(objs.find(o=>o.id===b.dataset.spot))};
 // on a narrow screen the player sits above the map instead of on top of it
-new ResizeObserver(()=>document.documentElement.style.setProperty('--mmtop',($('mm').offsetHeight?$('mm').offsetHeight+80:70)+'px')).observe($('mm'));
+function mmRoom(){document.documentElement.style.setProperty('--mmtop',($('mm').offsetHeight&&!S.mmPos?$('mm').offsetHeight+80:70)+'px')}
+new ResizeObserver(()=>{mmPlace();mmRoom()}).observe($('mm'));
 
 /* ---------- start ---------- */
 function start(d){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
