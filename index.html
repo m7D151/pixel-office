@@ -64,12 +64,12 @@ nav{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:
 #coded summary{cursor:pointer;margin:8px 0}
 /* mini map of the whole office */
 #mm{position:absolute;bottom:66px;inset-inline-end:10px;z-index:3;width:150px;background:var(--ink);border:3px solid var(--ink);box-shadow:0 0 0 3px #a9693a}
-#mm[data-s="1"]{width:min(230px,calc(100% - 20px))}#mm[data-s="2"]{width:min(400px,calc(100% - 20px),calc((100vh - 240px) * .95))}
+#mm[data-s="1"]{width:min(200px,calc(100% - 20px))}#mm[data-s="2"]{width:min(340px,calc(100% - 20px),calc((100vh - 240px) * .71))}
 #mm[hidden],#mmshow[hidden]{display:none}
 #mm .mmbar{display:flex;gap:3px;direction:ltr;justify-content:flex-end;padding:2px}#mm .mmbar button{font-size:18px;line-height:1;min-width:28px;min-height:30px;padding:0}#mm[data-s="1"] .mmbar button,#mm[data-s="2"] .mmbar button{min-width:36px}
 #mm{user-select:none;-webkit-user-select:none}#mm .mmbar{align-items:center;cursor:move;touch-action:none}#mmgrip{flex:1;text-align:left;padding-left:3px;font-size:20px;line-height:1;color:var(--paper)}
 #mm:not(.locked) #mmc{touch-action:none}#mm.locked .mmbar{cursor:default}#mm.locked #mmgrip{visibility:hidden}
-#mm .map{position:relative;direction:ltr}#mmc{display:block;width:100%;aspect-ratio:320/336;image-rendering:pixelated;touch-action:manipulation;cursor:pointer}
+#mm .map{position:relative;direction:ltr}#mmc{display:block;width:100%;aspect-ratio:320/448;image-rendering:pixelated;touch-action:manipulation;cursor:pointer}
 #mm .spot{position:absolute;transform:translate(-50%,-50%);font-size:13px;line-height:1.2;min-height:0;padding:1px 4px;white-space:nowrap;border-width:2px;box-shadow:none}#mm[data-s="2"] .spot{font-size:17px}
 #mmshow{position:absolute;bottom:66px;inset-inline-end:10px;z-index:3}
 @media(max-width:700px){#mdbox{bottom:var(--mmtop,70px)}}
@@ -218,7 +218,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 <section id="home" aria-label="شاشة البداية"><canvas id="out" aria-hidden="true"></canvas><div id="menu"><div id="sign"><canvas id="logo" width="24" height="24" aria-hidden="true"></canvas><h2>مكتبي البكسل</h2></div>
 <button data-open="play">بدء</button><button data-open="online">المتصلين</button><button data-open="settings">الإعدادات</button><button data-open="news">التحديثات</button><button id="install" data-en="Install on desktop">ثبّتها على الديسكتوب</button></div></section>
 <header><h1>مكتبي البكسل</h1><button id="tohome">الرئيسية</button><button data-open="settings">الإعدادات</button><span class="coins"></span><span id="left"></span><span id="now"></span></header>
-<main id="stage"><canvas id="view" role="img" aria-label="مكتب بكسل فيه شخصيتك وزملاء وقطة. اضغط على أي مكان عشان تمشي له."></canvas><div id="live" hidden><button class="live" data-mic>المايك</button><button class="live" data-cam>الكام</button><button class="live" data-share>شارك الشاشة</button></div><button id="back2" hidden data-en="Back to the game">ارجع للعبة</button><button id="back" hidden>ارجع للمافيا</button><div id="dock" hidden><video muted autoplay playsinline></video><div><span></span><button id="dockbig">كبّر</button><button id="dockhide">إخفاء</button></div></div><button id="near" hidden></button><button id="navbtn" aria-label="القائمة" aria-expanded="false" aria-controls="tools">▲</button><div id="mm"><div class="mmbar"><span id="mmgrip" aria-hidden="true">✥</span><button id="mmlock" aria-pressed="false" aria-label="ثبّت الخريطة">🔓</button><button id="mmless" aria-label="صغّر الخريطة">−</button><button id="mmmore" aria-label="كبّر الخريطة">+</button><button id="mmhide" aria-label="أخفِ الخريطة">✕</button></div><div class="map"><canvas id="mmc" width="320" height="336" role="img" aria-label="خريطة المكتب"></canvas><button class="spot" data-spot="tv" data-en="Screen" style="left:42.5%;top:45%">الشاشة</button><button class="spot" data-spot="cinema" data-en="Cinema" style="left:9%;top:56%">السينما</button><button class="spot" data-spot="radio" data-en="Radio" style="left:62%;top:15%">الراديو</button><button class="spot" data-spot="majlis" data-en="Majlis" style="left:42.5%;top:61%">المجلس</button><button class="spot" data-spot="booth" data-en="Private" style="left:21%;top:93%">الخاصة</button><button class="spot" data-spot="toilet" data-en="Bath" style="left:55%;top:93%">الحمام</button><button class="spot" data-spot="fridge" data-en="Lounge" style="left:84%;top:93%">الاستراحة</button></div></div><button id="mmshow" data-en="Map" hidden>الخريطة</button></main>
+<main id="stage"><canvas id="view" role="img" aria-label="مكتب بكسل فيه شخصيتك وزملاء وقطة. اضغط على أي مكان عشان تمشي له."></canvas><div id="live" hidden><button class="live" data-mic>المايك</button><button class="live" data-cam>الكام</button><button class="live" data-share>شارك الشاشة</button></div><button id="back2" hidden data-en="Back to the game">ارجع للعبة</button><button id="back" hidden>ارجع للمافيا</button><div id="dock" hidden><video muted autoplay playsinline></video><div><span></span><button id="dockbig">كبّر</button><button id="dockhide">إخفاء</button></div></div><button id="near" hidden></button><button id="navbtn" aria-label="القائمة" aria-expanded="false" aria-controls="tools">▲</button><div id="mm"><div class="mmbar"><span id="mmgrip" aria-hidden="true">✥</span><button id="mmlock" aria-pressed="false" aria-label="ثبّت الخريطة">🔓</button><button id="mmless" aria-label="صغّر الخريطة">−</button><button id="mmmore" aria-label="كبّر الخريطة">+</button><button id="mmhide" aria-label="أخفِ الخريطة">✕</button></div><div class="map"><canvas id="mmc" width="320" height="448" role="img" aria-label="خريطة المكتب"></canvas><button class="spot" data-spot="tv" data-en="Screen" style="left:42.5%;top:34%">الشاشة</button><button class="spot" data-spot="cinema" data-en="Cinema" style="left:9%;top:42%">السينما</button><button class="spot" data-spot="radio" data-en="Radio" style="left:62%;top:11%">الراديو</button><button class="spot" data-spot="majlis" data-en="Majlis" style="left:42.5%;top:46%">المجلس</button><button class="spot" data-spot="desk" data-en="Desks" style="left:40%;top:89%">المكاتب</button><button class="spot" data-spot="booth" data-en="Private" style="left:21%;top:70%">الخاصة</button><button class="spot" data-spot="toilet" data-en="Bath" style="left:55%;top:70%">الحمام</button><button class="spot" data-spot="fridge" data-en="Lounge" style="left:84%;top:70%">الاستراحة</button></div></div><button id="mmshow" data-en="Map" hidden>الخريطة</button></main>
 <nav id="tools" aria-label="أدوات المكتب">
 <button data-open="games">الألعاب</button><button data-open="shop" data-en="Shop">المتجر</button><button data-go="hub">الشات</button><button id="tocine" data-en="Cinema">السينما</button><button data-open="tasks">المهام</button><button data-open="board">السبورة</button><button data-open="timer">المؤقت</button><button data-open="look">شخصيتي</button><button data-open="crew">اللاعبين</button><button data-open="pics">الصور</button><button data-open="tvd" data-en="Screen">الشاشة</button><button id="lamp">الإضاءة</button><button data-open="radio" data-en="Radio">الراديو</button>
 </nav>
@@ -358,7 +358,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 </script>
 <script>
 {
-const $=i=>document.getElementById(i),W=320,H=336,BH=208,T=16,K='#2e1a2b';
+const $=i=>document.getElementById(i),W=320,H=448,BH=208,T=16,K='#2e1a2b';
 const EN={
 "الشات والرومات": "Chat and rooms",
 "دعوة أصحابك": "Invite friends",
@@ -749,6 +749,12 @@ const cushion=(w,h)=>spr('cush'+w+'x'+h,w,h,R=>{const flat=w>h,n=flat?w:h,P=(c,a
   P('#a3242e',0,0,n,16);P('#c9333d',0,1,n,2);P('#7e1c25',0,13,n,3);P('#f3e3bd',0,5,n,6);P('#2e1a2b',0,4,n,1);P('#2e1a2b',0,11,n,1);
   for(let i=3;i<n-4;i+=8){P('#2e1a2b',i+1,7,3,2);P('#2e1a2b',i+2,6,1,4);P('#c9333d',i+5,7,2,2)}P('#2e1a2b',0,0,1,16);P('#2e1a2b',n-1,0,1,16)});
 const tray=()=>spr('tray',28,18,R=>{R('#b98a2e',0,9,28,8);R('#e3b84a',1,9,26,6);R('#f2ca5b',5,3,8,10);R('#ffe59a',6,3,2,10);R('#d6a430',7,0,4,4);R('#f2ca5b',2,5,3,2);R('#d6a430',13,5,3,6);R('#fff7e2',17,8,3,4);R('#fff7e2',22,9,3,4);R('#7a4a2a',17,8,3,1);R('#7a4a2a',22,9,3,1)});
+// an old wooden radio on its stand, a speaker on each side and two armchairs
+const radioSet=on=>spr('radioset'+on,46,36,R=>{R('#8c8494',38,0,1,9);R('#e8503f',37,0,3,2);R('#8c5230',4,6,38,22);R('#b87846',6,8,34,18);R('#e3a363',4,6,38,2);
+  R('#3a2418',9,11,16,13);for(let y=12;y<23;y+=3)R('#d99550',10,y,14,1);R('#fff2c4',28,11,10,5);R('#e8503f',on?35:31,11,1,5);R('#ffc857',29,19,3,3);R('#ffc857',35,19,3,3);if(on)R('#7be08a',32,24,3,1);
+  R('#6d3d24',2,28,42,4);R('#5a3120',5,32,3,4);R('#5a3120',38,32,3,4)});
+const speaker=on=>spr('speaker'+on,14,30,R=>{R('#3a2418',0,0,14,30);R('#8c5230',1,1,12,28);R('#2e1a2b',4,4,6,6);R('#2e1a2b',2,14,10,12);R('#8c8494',6,6,2,2);R(on?'#ffc857':'#57506a',on?4:5,on?17:18,on?6:4,on?6:4)});
+const armchair=()=>spr('armchair',20,18,R=>{R('#1f5f5a',2,0,16,11);R('#2f7f79',3,1,14,8);R('#4a9d96',3,1,14,2);R('#2f7f79',0,6,4,10);R('#2f7f79',16,6,4,10);R('#1f5f5a',3,10,14,6);R('#5a3120',2,16,2,2);R('#5a3120',16,16,2,2)});
 const printer=()=>spr('printer',15,26,R=>{R('#fff',3,0,9,6);R('#ded5c4',0,5,15,10);R('#f7f0e0',0,5,15,3);R('#3a3546',3,11,9,2);R('#59c36a',12,9,1,1);R('#8c5230',1,15,13,10);R('#6d3d24',3,17,9,6)});
 
 /* ---------- room ---------- */
@@ -765,6 +771,12 @@ function paintRoom(){const g=bg.getContext('2d'),R=(c,x,y,w,h)=>{g.fillStyle=c;g
   R('#4b3160',0,240,128,96);for(let y=244;y<336;y+=8)for(let x=((y-244)/8%2)*6+3;x<126;x+=12)R('#5d3f76',x,y,3,2);R('#c9a14a',8,250,112,1);R('#c9a14a',8,326,112,1);
   for(let y=240;y<336;y+=8)for(let x=144;x<208;x+=8)R((x/8+y/8)%2?'#cfe4ea':'#e8f4f7',x,y,8,8);
   R('#2f6f68',234,276,76,52);R('#f3d9a4',236,278,72,48);R('#3f8a80',239,281,66,42);
+  // the desks room: blue carpet behind its own wall
+  R('#3d5a73',0,352,W,96);for(let y=358;y<448;y+=10)for(let x=(y%20?4:10);x<W;x+=12)R('#4a6b87',x,y,3,2);
+  for(let x=0;x<W;x+=16)if(x<256||x>=288){R(K,x,334,16,3);R(shade(w,1.09),x,337,16,11);R(shade(w,.72),x,348,16,4);R('#5a3120',x,352,16,2)}
+  for(const x of[254,288]){R('#5a3120',x,334,2,20);R('#8c5230',x,334,1,20)}
+  // rug of the radio corner
+  R('#5a3120',146,66,100,52);R('#d99550',148,68,96,48);R('#7a3b50',152,72,88,40);for(let x=158;x<236;x+=10){R('#ffd98a',x,76,4,2);R('#ffd98a',x,106,4,2)}
   // walls of the lower rooms, with three doorways
   const door=x=>(x>=48&&x<80)||(x>=160&&x<192)||(x>=256&&x<288);
   for(let x=0;x<W;x+=16)if(!door(x)){R(K,x,222,16,3);R(shade(w,1.09),x,225,16,11);R(shade(w,.72),x,236,16,4);R('#5a3120',x,240,16,2)}
@@ -779,19 +791,20 @@ const objs=[
  {id:'tv',n:'الشاشة',t:[7,9,3,1],at:[8,10],hit:[112,138,48,28]},
  {id:'majlis',n:'اجلس بالمجلس',face:'up',at:[8,12],hit:[104,190,64,22]},{id:'majlis',n:'اجلس بالمجلس',face:'up',at:[5,12],hit:[56,200,48,14]},{id:'majlis',n:'اجلس بالمجلس',face:'up',at:[11,12],hit:[168,200,48,14]},
  {id:'majlis',n:'اجلس بالمجلس',face:'right',at:[4,10],hit:[50,164,32,34]},{id:'majlis',n:'اجلس بالمجلس',face:'left',at:[12,10],hit:[190,164,32,34]},
- {id:'tray',t:[8,11,1,1]},{id:'p2',t:[1,9,2,1]},
+ {id:'tray',t:[8,11,1,1]},
+ {id:'chairs',n:'اجلس بركن الراديو',face:'up',at:[10,6],hit:[156,96,24,22]},{id:'chairs',n:'اجلس بركن الراديو',face:'up',at:[13,6],hit:[204,96,24,22]},{id:'p2',t:[1,9,2,1]},
  {id:'lamp',n:'مفتاح الإضاءة',at:[14,3],hit:[222,14,16,24]},
  {id:'coffee',n:'صب قهوة',t:[15,3,4,1],at:[16,4],hit:[241,24,62,40]},
  {id:'cooler',n:'اشرب مويه',t:[0,3,1,1],at:[0,4],hit:[0,30,15,34]},
- {id:'desk',n:'افتح المهام',t:[3,5,3,2],at:[4,7],hit:[48,60,48,58]},
- {id:'d1',t:[8,5,3,2]},{id:'d2',t:[13,5,3,2]},
- {id:'books',n:'تصفح الكتب',t:[18,6,2,1],at:[18,7],hit:[288,66,32,46]},
+ {id:'desk',n:'افتح المهام',t:[3,24,3,2],at:[4,26],hit:[48,364,48,58]},
+ {id:'d1',t:[8,24,3,2]},{id:'d2',t:[13,24,3,2]},
+ {id:'books',n:'تصفح الكتب',t:[18,23,2,2],at:[18,25],hit:[288,354,32,46]},
  {id:'table',n:'ادعُ لاجتماع',t:[14,8,4,2],at:[15,10],hit:[224,126,64,36]},
  {id:'pics',n:'غيّر الصور',t:[18,12,2,1],at:[17,12],hit:[277,158,43,48]},
  {id:'pics',n:'صور الجدار',at:[18,4],hit:[241,2,62,21]},
  {id:'games',n:'الألعاب',t:[0,6,1,1],at:[1,6],hit:[0,68,17,46]},
  {id:'cinema',n:'ادخل السينما',at:[0,12],hit:[0,162,40,46]},
- {id:'printer',n:'اطبع',t:[19,9,1,1],at:[18,9],hit:[304,134,16,26]},
+ {id:'printer',n:'اطبع',t:[19,26,1,1],at:[18,26],hit:[304,406,16,26]},
  {id:'booth',n:'ارتاح بالغرفة الخاصة',t:[1,17,3,1],at:[2,18],hit:[12,262,50,28]},
  {id:'bt',t:[2,19,2,1]},{id:'bp',t:[6,17,1,1]},
  {id:'toilet',n:'الحمام',t:[9,16,1,1],at:[10,16],hit:[144,246,16,26]},
@@ -805,10 +818,11 @@ const solid=new Set();for(const o of objs)if(o.t)for(let i=0;i<o.t[2];i++)for(le
 // row 14 is the wall of the lower rooms (doors at columns 3-4, 10-11, 16-17); columns 8 and 13 separate them
 for(let x=0;x<20;x++)if(![3,4,10,11,16,17].includes(x))solid.add(x+',14');
 for(let y=15;y<21;y++){solid.add('8,'+y);solid.add('13,'+y)}
-const free=(x,y)=>x>=0&&x<20&&y>=3&&y<21&&!solid.has(x+','+y);
+for(let x=0;x<20;x++)if(x!==16&&x!==17)solid.add(x+',21'); // the desks room, entered from the lounge
+const free=(x,y)=>x>=0&&x<20&&y>=3&&y<28&&!solid.has(x+','+y);
 // the private room: whoever is inside talks only with whoever else is inside
-const inBooth=(x,y)=>x<128&&y>241,booth=a=>!a.k&&!a.i&&inBooth(a.me?a.x:a.tx??a.x,a.me?a.y:a.ty??a.y);
-const tile=a=>[Math.max(0,Math.min(19,Math.floor(a.x/T))),Math.max(3,Math.min(20,Math.floor((a.y-1)/T)))];
+const inBooth=(x,y)=>x<128&&y>241&&y<338,booth=a=>!a.k&&!a.i&&inBooth(a.me?a.x:a.tx??a.x,a.me?a.y:a.ty??a.y);
+const tile=a=>[Math.max(0,Math.min(19,Math.floor(a.x/T))),Math.max(3,Math.min(27,Math.floor((a.y-1)/T)))];
 function route(a,to){const s=tile(a);if(!free(...to))return[];const q=[s],from={[s]:null};
   while(q.length){const c=q.shift();if(c[0]===to[0]&&c[1]===to[1]){const p=[];let k=c;while(k){p.unshift(k);k=from[k]}return p}
     for(const[i,j]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=[c[0]+i,c[1]+j];if(free(...n)&&!(n in from)){from[n]=c;q.push(n)}}}return[]}
@@ -817,10 +831,10 @@ const send=(a,to,then)=>{a.path=route(a,to);a.then=then;a.sit=false};
 /* ---------- people ---------- */
 const actor=o=>({dir:'down',flip:false,path:[],step:0,sit:false,wait:4,...o});
 const me=actor({me:true}),
- sara=actor({name:'سارة',home:[9,7],hd:'up',seat:true,x:152,y:124,dir:'up',sit:true,wait:9,look:{fit:'abaya',color:'#7b5aa6',skin:'#e3ab80',hair:'#2a1a1a'},lines:['أهلًا! نورت المكتب.','عندي فكرة، بس أبغى قهوة أول.','القطة نامت على لوحة مفاتيحي مرة ثانية.','جرّب ترسم شيء على السبورة.']}),
- fahd=actor({name:'فهد',home:[14,7],hd:'up',seat:true,x:232,y:124,dir:'up',sit:true,wait:15,look:{fit:'thobe',color:'#f4efe4',skin:'#c98a5e',hair:'#2a1a1a'},lines:['حيّاك! القهوة جاهزة.','الطابعة تكرهني، والشعور متبادل.','خلّص مهمة وحدة وبعدها نرتاح.','تبي اجتماع؟ اضغط على الطاولة.']}),
+ sara=actor({name:'سارة',home:[9,26],hd:'up',seat:true,x:152,y:428,dir:'up',sit:true,wait:9,look:{fit:'abaya',color:'#7b5aa6',skin:'#e3ab80',hair:'#2a1a1a'},lines:['أهلًا! نورت المكتب.','عندي فكرة، بس أبغى قهوة أول.','القطة نامت على لوحة مفاتيحي مرة ثانية.','جرّب ترسم شيء على السبورة.']}),
+ fahd=actor({name:'فهد',home:[14,26],hd:'up',seat:true,x:232,y:428,dir:'up',sit:true,wait:15,look:{fit:'thobe',color:'#f4efe4',skin:'#c98a5e',hair:'#2a1a1a'},lines:['حيّاك! القهوة جاهزة.','الطابعة تكرهني، والشعور متبادل.','خلّص مهمة وحدة وبعدها نرتاح.','تبي اجتماع؟ اضغط على الطاولة.']}),
  noura=actor({name:'نورة',home:[12,11],hd:'side',hf:true,flip:true,seat:true,sit:true,x:200,y:188,dir:'side',wait:11,look:{fit:'hoodie',color:'#ffc857',skin:'#a96b45',hair:'#6b3d22'},lines:['أحس اللوحة تحتاج صورة جديدة.','وش رايك في لون الجدار؟','شفت القطة اليوم؟']}),
- sultan=actor({name:'سلطان',home:[17,7],hd:'down',x:280,y:124,wait:7,look:{fit:'shirt',color:'#4f8fd0',skin:'#d99a6c',hair:'#2a1a1a'},lines:['عندي اجتماع عن الاجتماعات.','لا أحد يلمس الطابعة!','جرّب المؤقت، يفيد.']}),
+ sultan=actor({name:'سلطان',home:[17,26],hd:'down',x:280,y:428,wait:7,look:{fit:'shirt',color:'#4f8fd0',skin:'#d99a6c',hair:'#2a1a1a'},lines:['عندي اجتماع عن الاجتماعات.','لا أحد يلمس الطابعة!','جرّب المؤقت، يفيد.']}),
  kitty=actor({cat:true,name:'مشمش',x:120,y:172,wait:12,lines:['مياو','مياااو','برررر']});
 const team=[me,sara,fahd,noura,sultan,kitty],spots=[[16,4],[0,4],[12,4],[18,7],[6,11],[10,11],[3,3]],bits=[];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -841,13 +855,14 @@ const acts={
  cooler(){puff(8,34,'#6fc3e8');say(me,'مويه باردة.');beep([600,500],.06)},
  books(){say(me,pick(['كتاب عن ترتيب المكتب... عليه غبار.','دليل الطابعة، الجزء السابع.','لقيت ملاحظة: «لا تنس الاستراحة».']))},
  sofa(){say(me,'خمس دقايق بس.')},
+ chairs(){me.sit=true},
  majlis(){me.sit=true;say(me,pick(['حيّاك بالمجلس.','صب لي فنجال.']))},
  booth(){me.sit=true;say(me,'هني محد يسمعنا.')},
  toilet(){say(me,'السيفون... شرررر');beep([200,160,120],.12,'triangle')},
  sink(){puff(200,262,'#6fc3e8',8);say(me,'غسلت يدي.');beep([600,520],.06)},
  tub(){puff(168,316,'#c2ecfa',12);say(me,'دش سريع.');beep([500,620,500],.07)},
  fridge(){say(me,pick(['عصير بارد.','ما فيه إلا مويه.','منو أكل الكيكة؟']));beep([330,440],.06)},
- printer(){puff(311,132,'#fff',8);say(me,'الورق عالق، كالعادة.');beep([140,120,140],.1,'square')},
+ printer(){puff(311,404,'#fff',8);say(me,'الورق عالق، كالعادة.');beep([140,120,140],.1,'square')},
  table(){say(me,'يلا اجتماع سريع!');send(sara,[13,9],()=>{sara.dir='side';sara.flip=false;sara.wait=9;say(sara,'أنا جاهزة. وش الخطة؟')});send(fahd,[18,9],()=>{fahd.dir='side';fahd.flip=true;fahd.wait=9;say(fahd,'هذا الاجتماع كان ممكن يكون رسالة.')})}};
 function use(o){send(me,o.at,()=>{me.dir='up';if(o.id==='sofa')me.dir='down';if(o.id==='printer'){me.dir='side';me.flip=false}if(o.face){me.dir=o.face==='up'?'up':'side';me.flip=o.face==='left'}acts[o.id]()})}
 
@@ -938,7 +953,7 @@ function drawActor(a){const mv=a.moving,f=mv?1+Math.floor(a.step*7)%2:0;
   if(a.cat)return put(cat(mv?Math.floor(a.step*7)%2:a.wait>5?'z':0),a.x-8,a.y-12,a.flip);
   const bob=!mv&&!calm.matches&&Math.sin(clock*2.4+a.x)>.7?1:0;put(person(a.me?S.look:a.look,a.dir,f),a.x-9,a.y-26+(a.sit?-3:0)+bob,a.flip&&a.dir==='side');if(muted(a))muteX(P,a.x+(a.dir==='side'?(a.flip?-3:3):0),a.y-15+(a.sit?-3:0)+bob);
   if(a.talking){const x=a.x+9,y=a.y-31;P(K,x,y,14,10);P(K,x,y+10,3,2);P('#7be08a',x+1,y+1,12,8);for(let i=0;i<3;i++){const h=calm.matches?4:2+Math.round(Math.abs(Math.sin(clock*9+i*1.3))*4);P(K,x+3+i*3,y+5-h/2,2,h)}}}
-const signs=[[24,'🔒 الغرفة الخاصة','🔒 Private room'],[144,'الحمام','Bathroom'],[232,'الاستراحة','Lounge']];
+const signs=[[24,'🔒 الغرفة الخاصة','🔒 Private room'],[144,'الحمام','Bathroom'],[232,'الاستراحة','Lounge'],[232,'المكاتب','Desks',338]];
 const signEls=signs.map(()=>{const d=document.createElement('div');d.className='tag';$('stage').insertBefore(d,cv.nextSibling);return d});
 function draw(){const vw=cv.width,vh=cv.height;
   cx=Math.round(Math.max(0,Math.min(W-vw,me.x-vw/2)));cy=Math.round(Math.max(0,Math.min(H-vh,me.y-14-vh/2)));
@@ -956,26 +971,26 @@ function draw(){const vw=cv.width,vh=cv.height;
   P(K,227,19,8,11);P('#fff7e2',228,20,6,9);P(S.lamp?'#ffc857':'#a89c88',230,S.lamp?21:25,2,3);
   g.imageSmoothingEnabled=true;for(let i=0;i<3;i++){const x=241+i*21;P(K,x,5,20,16);P('#e3a363',x+1,6,18,14);g.drawImage(art4[i+1],x+2,7,16,12)}g.imageSmoothingEnabled=false;
   // sorted sprites
-  const L=[[64,()=>put(cooler(),1,29)],[64,()=>put(plant(Math.min(3,S.water)),77,25)],[64,()=>put(cabinet((playing||tuned||mdNow?.from==='song')&&(calm.matches||Math.sin(clock*11)>0)),177,33)],[166,()=>put(tvset(mdNow?.from==='tvd'?1+(calm.matches?0:Math.floor(clock*2)%2):0),113,138)],
+  const L=[[64,()=>put(cooler(),1,29)],[64,()=>put(plant(Math.min(3,S.water)),77,25)],[64,()=>{const on=(playing||tuned||mdNow?.from==='song')&&(calm.matches||Math.sin(clock*11)>0)?1:0;put(speaker(on),163,32);put(radioSet(on),178,30);put(speaker(on),225,32)}],[113,()=>{put(armchair(),158,98);put(armchair(),206,98)}],[166,()=>put(tvset(mdNow?.from==='tvd'?1+(calm.matches?0:Math.floor(clock*2)%2):0),113,138)],
     [150,()=>{put(cushion(16,32),52,166);put(cushion(16,32),204,166)}],[192,()=>put(tray(),122,176)],[212,()=>{for(let i=0;i<4;i++)put(cushion(40,16),56+i*40,196)}],[64,()=>put(counter(),241,25)],
-   [102,()=>put(desk(true,'#ffc857'),49,61)],[102,()=>put(desk(sara.sit,'#7b5aa6'),129,61)],[102,()=>put(desk(fahd.sit,'#4f8fd0'),209,61)],
-   [112,()=>put(shelf(),289,65)],[160,()=>put(plant(3),22,122)],[161,()=>put(table(),225,127)],[160,()=>put(printer(),304,133)],[205,()=>{g.translate(11,0);easel();g.translate(-11,0)}],[112,()=>put(arcade(calm.matches||Math.sin(clock*5)>0),1,70)],
+   [406,()=>put(desk(true,'#ffc857'),49,365)],[406,()=>put(desk(sara.sit,'#7b5aa6'),129,365)],[406,()=>put(desk(fahd.sit,'#4f8fd0'),209,365)],
+   [400,()=>put(shelf(),289,354)],[160,()=>put(plant(3),22,122)],[161,()=>put(table(),225,127)],[432,()=>put(printer(),304,406)],[205,()=>{g.translate(11,0);easel();g.translate(-11,0)}],[112,()=>put(arcade(calm.matches||Math.sin(clock*5)>0),1,70)],
    [288,()=>put(sofa(),12,262)],[316,()=>put(lowTable(),33,300)],[286,()=>put(plant(3),98,250)],
    [272,()=>put(toilet(),145,250)],[272,()=>put(sink(),192,242)],[336,()=>put(tub(),146,314)],
    [274,()=>put(fridge(),302,237)],[274,()=>put(arcade(calm.matches||Math.sin(clock*4)>0),226,232)],[322,()=>put(sofa(),240,296)],[336,()=>put(plant(3),298,299)],
-   [me.sit?125:117,()=>put(chair('#e8503f'),65,111)],[sara.sit?125:117,()=>put(chair('#7b5aa6'),145,111)],[fahd.sit?125:117,()=>put(chair('#4f8fd0'),225,111)],
+   [me.sit?429:421,()=>put(chair('#e8503f'),65,415)],[sara.sit?429:421,()=>put(chair('#7b5aa6'),145,415)],[fahd.sit?429:421,()=>put(chair('#4f8fd0'),225,415)],
    [177,()=>{P(K,14,176,2,3);P(K,1,163,30,13);P('#c3142b',2,164,28,11);letters('CINEMA',5,167,1,P,'#ffe3a0')}],...team.filter(a=>!a.hidden&&!away(a)).map(a=>[a.y,()=>drawActor(a)])];for(const a of team){const id=(a.me?S.look:a.look)?.pet;if(!id||a.hidden||away(a))continue;a.ho??={};const h=heel(a,a.ho,a.x,a.y,dtI);L.push([h.y,()=>{g.globalAlpha=.25;P(K,h.x-6,h.y-2,12,3);g.globalAlpha=1;put(pet(id,h.go?Math.floor(h.s*7)%2:0),h.x-9,h.y-14,h.f)}])}
   L.sort((a,b)=>a[0]-b[0]).forEach(l=>l[1]());
   if(!calm.matches)for(let i=0;i<3;i++){const t=(clock*.6+i/3)%1;g.globalAlpha=(1-t)*.6;P('#fff',275+Math.sin(t*7+i)*2,25-t*12,2,2)}
   for(const b of bits){g.globalAlpha=Math.min(1,b.l*1.5);if(b.c==='#ff6f7d'){P(b.c,b.x,b.y,2,2);P(b.c,b.x+3,b.y,2,2);P(b.c,b.x,b.y+1,5,2);P(b.c,b.x+1,b.y+3,3,1);P(b.c,b.x+2,b.y+4,1,1)}else P(b.c,b.x,b.y,2,2)}g.globalAlpha=1;
   if(goal){P('#fff7e2',goal[0]*T+2,goal[1]*T+2,4,1);P('#fff7e2',goal[0]*T+2,goal[1]*T+2,1,4);P('#fff7e2',goal[0]*T+10,goal[1]*T+13,4,1);P('#fff7e2',goal[0]*T+13,goal[1]*T+10,1,4)}
   if(!S.lamp){const q=dark.getContext('2d');q.globalCompositeOperation='source-over';q.clearRect(0,0,W,H);q.fillStyle='rgba(24,12,44,.74)';q.fillRect(0,0,W,H);q.globalCompositeOperation='destination-out';q.fillStyle='rgba(0,0,0,.36)';
-    for(const[x,y,r]of[[72,70,34],[152,70,sara.sit?34:0],[232,70,fahd.sit?34:0],[125,22,34],[199,22,30],[136,152,mdNow?.from==='tvd'?26:0],[64,288,42],[176,284,34],[272,288,42],[me.x,me.y-12,20]])for(const k of[1,.72,.45])for(let j=-r;j<=r;j+=2){const w=Math.sqrt(Math.max(0,(r*k)**2-j*j));if(w)q.fillRect(Math.round((x-w)/2)*2,y+j,Math.round(w)*2,2)}
+    for(const[x,y,r]of[[72,374,34],[152,374,sara.sit?34:0],[232,374,fahd.sit?34:0],[125,22,34],[199,22,30],[136,152,mdNow?.from==='tvd'?26:0],[64,288,42],[176,284,34],[272,288,42],[me.x,me.y-12,20]])for(const k of[1,.72,.45])for(let j=-r;j<=r;j+=2){const w=Math.sqrt(Math.max(0,(r*k)**2-j*j));if(w)q.fillRect(Math.round((x-w)/2)*2,y+j,Math.round(w)*2,2)}
     g.drawImage(dark,0,0)}
   if(map){g=vg;vg.setTransform(1,0,0,1,0,0);vg.imageSmoothingEnabled=false;vg.drawImage(world,cx,cy,vw,vh,0,0,vw,vh);drawMini(vw,vh)}
   for(const a of team){const e=a.tag??=(()=>{const d=document.createElement('div');d.className='tag'+(a.me?' mine':'');$('stage').insertBefore(d,cv.nextSibling);return d})(),n=nm(a);if(e.textContent!==n){e.textContent=n;a.tw=e.offsetWidth}e.hidden=!!a.hidden||away(a);e.classList.toggle('on',!!a.talking);e.style.background=a.talking?'':(a.me?S.look:a.look)?.tag||'';e.style.color=(a.me?S.look:a.look)?.tag?K:'';if(a.vid){const v=a.vid;v.className='cam'+(a.me?' mine':'')+(a.cam&&same(a)&&!away(a)?'':' off')+(a.talking?' on':'');v.style.transform=`translate(${Math.round(Math.max(4,Math.min($('stage').clientWidth-104,(a.x-cx)*scale-50)))}px,${Math.round(Math.max(4,(a.y-34-cy)*scale-75))}px)`}
     e.style.transform=`translate(${Math.round((a.x-cx)*scale-a.tw/2)}px,${Math.round((a.y+1-cy)*scale)}px)`}
-  signs.forEach(([x,ar,en],i)=>{const e=signEls[i],t=bt(ar,en);if(e.textContent!==t)e.textContent=t;e.hidden=236<cy||224>cy+vh;e.style.transform=`translate(${Math.round((x-cx)*scale-e.offsetWidth/2)}px,${Math.round((226-cy)*scale)}px)`});
+  signs.forEach(([x,ar,en,y=226],i)=>{const e=signEls[i],t=bt(ar,en);if(e.textContent!==t)e.textContent=t;e.hidden=y+10<cy||y-2>cy+vh;e.style.transform=`translate(${Math.round((x-cx)*scale-e.offsetWidth/2)}px,${Math.round((y-cy)*scale)}px)`});
   for(const a of team)if(a.el){if(clock>a.until){a.el.remove();a.el=null;continue}a.el.style.visibility=away(a)?'hidden':'';const w=a.el.offsetWidth,h=a.el.offsetHeight,sw=$('stage').clientWidth,x=(a.x-cx)*scale-w/2,y=(a.y-(a.cat?16:30)-cy)*scale-h-6-(a.cam&&same(a)?88:0);a.el.style.transform=`translate(${Math.round(Math.max(4,Math.min(sw-w-4,x)))}px,${Math.round(Math.max(4,y))}px)`}}
 function drawMini(vw,vh){mq.imageSmoothingEnabled=false;mq.drawImage(world,0,0);
   if(vw<W||vh<H){mq.strokeStyle='#fff7e2';mq.lineWidth=2;mq.strokeRect(cx+1,cy+1,vw-2,vh-2)} // the part on the big view
@@ -1021,7 +1036,7 @@ function outside(){const o=$('out'),b=$('home'),w=b.clientWidth,h=b.clientHeight
 
 /* ---------- settings, language, updates ---------- */
 const news=[['شات جانبي وتحدي دانة','شات ما يغطي اللعبة ولا يزعج','ترسل فيه صور وروابط','تحدي دانة داخل الألعاب'],['بقالة وراديو','لعبة البقالة والمحطة مع موظفين','راديو يشغّل روابط يوتيوب، ويسمعه اللي جنبك'],['السينما','ممر وقاعة سينما بكراسي','شارك شاشتك على الشاشة الكبيرة بدقة عالية','شاشة كاملة بضغطة','روابط يوتيوب على الشاشة الكبيرة'],['شاشة ومسجل','شاشة تشغّل روابط الفيديو','مسجل يشغّل روابط الأغاني','اللي تشغّله يطلع لكل اللي في الغرفة','أزرار صوت وتوقيف','القائمة ورا سهم','خريطة مصغرة للمكتب'],['جزيرة ومتجر','لعبة الجزيرة: نار ووحش وتصنيع','خمس ألعاب جديدة مع أصحابك','كوينز ومتجر ملابس وحيوانات','قائمة المتصلين الحين'],['ألعاب ورومات','لعبة المافيا على طاولة دائرية','شات ورومات كتابية وصوتية','مشاركة الشاشة مع الصوت'],['شاطئ وخشب','شاشة بداية جديدة على الشاطئ','قوائم خشب بكسل','عربي وإنجليزي','تحكم بصوت الموسيقى والمؤثرات وأصحابك'],['العب مع أصحابك بالكود','غرف بكود لين ٨ لاعبين','مايك وكام وعلامة خضراء للي يتكلم','سبورة مشتركة داخل الغرفة'],['لاعبين وصور','أسماء فوق اللاعبين وزملاء جدد','أربع براويز تحط فيها صورك'],['أول نسخة','المكتب والقطة والقهوة','مهام وسبورة ومؤقت وموسيقى']];
-for(const e of document.querySelectorAll('[data-en]'))EN[e.textContent.trim()]=e.dataset.en;Object.assign(EN,{'البقالة':'The shop','اجلس بالمجلس':'Sit in the majlis','حيّاك بالمجلس.':'Welcome to the majlis.','صب لي فنجال.':'Pour me a cup.','شات جانبي وتحدي دانة':'Side chat and Danah quiz','شات ما يغطي اللعبة ولا يزعج':'A chat that does not cover the game or pop up','ترسل فيه صور وروابط':'Send pictures and links','تحدي دانة داخل الألعاب':'The Danah quiz is in Games','أرسل صورة':'Send a picture','أنت لحالك الحين. ادخل غرفة من «بدء» عشان ربعك يشوفون كلامك.':'You are alone. Enter a room from Start so your friends can see what you write.','ادخل لحالك':'Go in alone','الغرف':'Rooms','غرفة خاصة بكود':'Private room with a code','ارتاح بالغرفة الخاصة':'Relax in the private room','الحمام':'Bathroom','اغسل يدك':'Wash your hands','تسبّح':'Take a shower','افتح الثلاجة':'Open the fridge','هني محد يسمعنا.':'No one can hear us in here.','السيفون... شرررر':'Flush...','غسلت يدي.':'Washed my hands.','دش سريع.':'Quick shower.','عصير بارد.':'Cold juice.','ما فيه إلا مويه.':'Only water.','منو أكل الكيكة؟':'Who ate the cake?','الرابط':'Link','الراديو':'Radio','بقالة وراديو':'Shop and radio','لعبة البقالة والمحطة مع موظفين':'The shop and station game, with staff','راديو يشغّل روابط يوتيوب، ويسمعه اللي جنبك':'A radio for YouTube links that people near you can hear','ادخل السينما':'Enter the cinema','ممر وقاعة سينما بكراسي':'A hallway and a cinema hall with seats','شارك شاشتك على الشاشة الكبيرة بدقة عالية':'Share your screen on the big one in high quality','شاشة كاملة بضغطة':'Full screen in one tap','المتصلين':'Online','تخمينك':'Your guess','الجزيرة':'The Island','الخريطة':'Map','جزيرة ومتجر':'Island and shop','لعبة الجزيرة: نار ووحش وتصنيع':'The Island: fire, monster and crafting','خمس ألعاب جديدة مع أصحابك':'Five new games with friends','كوينز ومتجر ملابس وحيوانات':'Coins, clothes and pets','قائمة المتصلين الحين':'See who is online','شاشة ومسجل':'Screen and music player','شاشة تشغّل روابط الفيديو':'A screen that plays video links','مسجل يشغّل روابط الأغاني':'A player for song links','رابط الفيديو':'Video link','رابط الأغنية':'Song link','اللي تشغّله يطلع لكل اللي في الغرفة':'What you play reaches everyone in the room','أزرار صوت وتوقيف':'Volume and pause buttons','القائمة ورا سهم':'The menu hides behind an arrow','القائمة':'Menu','خريطة مصغرة للمكتب':'Office mini map','روابط يوتيوب على الشاشة الكبيرة':'YouTube links on the big screen'});
+for(const e of document.querySelectorAll('[data-en]'))EN[e.textContent.trim()]=e.dataset.en;Object.assign(EN,{'البقالة':'The shop','اجلس بركن الراديو':'Sit in the radio corner','اجلس بالمجلس':'Sit in the majlis','حيّاك بالمجلس.':'Welcome to the majlis.','صب لي فنجال.':'Pour me a cup.','شات جانبي وتحدي دانة':'Side chat and Danah quiz','شات ما يغطي اللعبة ولا يزعج':'A chat that does not cover the game or pop up','ترسل فيه صور وروابط':'Send pictures and links','تحدي دانة داخل الألعاب':'The Danah quiz is in Games','أرسل صورة':'Send a picture','أنت لحالك الحين. ادخل غرفة من «بدء» عشان ربعك يشوفون كلامك.':'You are alone. Enter a room from Start so your friends can see what you write.','ادخل لحالك':'Go in alone','الغرف':'Rooms','غرفة خاصة بكود':'Private room with a code','ارتاح بالغرفة الخاصة':'Relax in the private room','الحمام':'Bathroom','اغسل يدك':'Wash your hands','تسبّح':'Take a shower','افتح الثلاجة':'Open the fridge','هني محد يسمعنا.':'No one can hear us in here.','السيفون... شرررر':'Flush...','غسلت يدي.':'Washed my hands.','دش سريع.':'Quick shower.','عصير بارد.':'Cold juice.','ما فيه إلا مويه.':'Only water.','منو أكل الكيكة؟':'Who ate the cake?','الرابط':'Link','الراديو':'Radio','بقالة وراديو':'Shop and radio','لعبة البقالة والمحطة مع موظفين':'The shop and station game, with staff','راديو يشغّل روابط يوتيوب، ويسمعه اللي جنبك':'A radio for YouTube links that people near you can hear','ادخل السينما':'Enter the cinema','ممر وقاعة سينما بكراسي':'A hallway and a cinema hall with seats','شارك شاشتك على الشاشة الكبيرة بدقة عالية':'Share your screen on the big one in high quality','شاشة كاملة بضغطة':'Full screen in one tap','المتصلين':'Online','تخمينك':'Your guess','الجزيرة':'The Island','الخريطة':'Map','جزيرة ومتجر':'Island and shop','لعبة الجزيرة: نار ووحش وتصنيع':'The Island: fire, monster and crafting','خمس ألعاب جديدة مع أصحابك':'Five new games with friends','كوينز ومتجر ملابس وحيوانات':'Coins, clothes and pets','قائمة المتصلين الحين':'See who is online','شاشة ومسجل':'Screen and music player','شاشة تشغّل روابط الفيديو':'A screen that plays video links','مسجل يشغّل روابط الأغاني':'A player for song links','رابط الفيديو':'Video link','رابط الأغنية':'Song link','اللي تشغّله يطلع لكل اللي في الغرفة':'What you play reaches everyone in the room','أزرار صوت وتوقيف':'Volume and pause buttons','القائمة ورا سهم':'The menu hides behind an arrow','القائمة':'Menu','خريطة مصغرة للمكتب':'Office mini map','روابط يوتيوب على الشاشة الكبيرة':'YouTube links on the big screen'});
 const fixed=[]; // every piece of text written in the page, with its Arabic original
 {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(n.parentElement.tagName!=='SCRIPT'&&n.data.trim()in EN)fixed.push([n,'data',n.data.trim()])}for(const e of document.querySelectorAll('[placeholder],[aria-label]'))for(const a of['placeholder','aria-label'])if(EN[e.getAttribute(a)])fixed.push([e,a,e.getAttribute(a)])}
 function speak(l){hubSig='';wasInv='';S.lang=l==='en'?'en':'ar';document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='en'?'ltr':'rtl';document.title=L('مكتبي البكسل');for(const[n,k,t]of fixed)k==='data'?n.data=L(t):n.setAttribute(k,L(t));
