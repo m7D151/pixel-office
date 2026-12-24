@@ -4,6 +4,9 @@
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAA4ElEQVR42u3bsQ3CMBAF0MyREUCCASjoU1EzAwtAwx6ZgJVoqdiAMtSkSGLZSUzyLP32dPcKy7bkomit/f3aLDlF3wIAYGUAsQU3ZTlrokEAAADwVwOnBgEAAEBagGd9GTUAAADIC2DsgUNBAAAAMC/Artz+JHbAvnoAAACwCQIAAGA6gHZCG36cq86E1pv9VRgAgJUDxIJMPTAAAADiAN6nY9YBAABAWoDUDTafV2emBgEAAAAAAAAADL/c5H4QCr08AQAAAAAAAACG51Ddss7oL0IAACwMwM9RAABWDfAFhdeuLod1gEkAAAAASUVORK5CYII=">
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
+<link rel="manifest" href="app.webmanifest">
+<meta name="theme-color" content="#5a3120">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>مكتبي البكسل</title>
 <meta name="claude:search" content="مكتب بكسل وألعاب مع الأصحاب، pixel art office and party games in Arabic and English. Walk a small character around a cozy office, join friends by room code with voice, camera, screen sharing and chat rooms, and play Mafia, draw and guess, odd one out, a quiz, XO and a truth wheel. The Island is a survival game: chop wood, keep the fire alive, craft tools and hide from a night monster. Coins buy clothes, pets and powers.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -213,7 +216,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 </head>
 <body>
 <section id="home" aria-label="شاشة البداية"><canvas id="out" aria-hidden="true"></canvas><div id="menu"><div id="sign"><canvas id="logo" width="24" height="24" aria-hidden="true"></canvas><h2>مكتبي البكسل</h2></div>
-<button data-open="play">بدء</button><button data-open="online">المتصلين</button><button data-open="settings">الإعدادات</button><button data-open="news">التحديثات</button></div></section>
+<button data-open="play">بدء</button><button data-open="online">المتصلين</button><button data-open="settings">الإعدادات</button><button data-open="news">التحديثات</button><button id="install" data-en="Install on desktop">ثبّتها على الديسكتوب</button></div></section>
 <header><h1>مكتبي البكسل</h1><button id="tohome">الرئيسية</button><button data-open="settings">الإعدادات</button><span class="coins"></span><span id="left"></span><span id="now"></span></header>
 <main id="stage"><canvas id="view" role="img" aria-label="مكتب بكسل فيه شخصيتك وزملاء وقطة. اضغط على أي مكان عشان تمشي له."></canvas><div id="live" hidden><button class="live" data-mic>المايك</button><button class="live" data-cam>الكام</button><button class="live" data-share>شارك الشاشة</button></div><button id="back2" hidden data-en="Back to the game">ارجع للعبة</button><button id="back" hidden>ارجع للمافيا</button><div id="dock" hidden><video muted autoplay playsinline></video><div><span></span><button id="dockbig">كبّر</button><button id="dockhide">إخفاء</button></div></div><button id="near" hidden></button><button id="navbtn" aria-label="القائمة" aria-expanded="false" aria-controls="tools">▲</button><div id="mm"><div class="mmbar"><span id="mmgrip" aria-hidden="true">✥</span><button id="mmlock" aria-pressed="false" aria-label="ثبّت الخريطة">🔓</button><button id="mmless" aria-label="صغّر الخريطة">−</button><button id="mmmore" aria-label="كبّر الخريطة">+</button><button id="mmhide" aria-label="أخفِ الخريطة">✕</button></div><div class="map"><canvas id="mmc" width="320" height="336" role="img" aria-label="خريطة المكتب"></canvas><button class="spot" data-spot="tv" data-en="Screen" style="left:52.5%;top:53%">الشاشة</button><button class="spot" data-spot="cinema" data-en="Cinema" style="left:9%;top:56%">السينما</button><button class="spot" data-spot="radio" data-en="Radio" style="left:62%;top:15%">الراديو</button><button class="spot" data-spot="booth" data-en="Private" style="left:21%;top:93%">الخاصة</button><button class="spot" data-spot="toilet" data-en="Bath" style="left:55%;top:93%">الحمام</button><button class="spot" data-spot="fridge" data-en="Lounge" style="left:84%;top:93%">الاستراحة</button></div></div><button id="mmshow" data-en="Map" hidden>الخريطة</button></main>
 <nav id="tools" aria-label="أدوات المكتب">
@@ -262,6 +265,21 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 <div class="row"><button id="go" data-en="Go in alone">ادخل لحالك</button></div>
 <details id="coded"><summary data-en="Private room with a code">غرفة خاصة بكود</summary><div class="row"><button id="hmake">سوّ غرفة لأصحابك</button></div>
 <form id="hjoin"><input type="text" id="hcode" aria-label="كود الغرفة" placeholder="عندك كود؟ اكتبه هنا" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>ادخل بالكود</button></form></details><p id="hmsg" role="status"></p></div></dialog>
+
+<dialog id="micfix" aria-labelledby="h-mf"><div class="top"><h2 id="h-mf" data-en="Permission is blocked">الإذن مقفول</h2><button data-close>إغلاق</button></div>
+<p data-en="Pressed Block by mistake? Press this button and choose Allow.">ضغطت «حظر» بالغلط؟ اضغط هذا الزر واختر «سماح».</p>
+<div class="row" id="mfbtn"></div>
+<p data-en="No button, or nothing happened? Press the icon next to the site address (or at the top of the app window), set the microphone or camera to Allow, then press Try again.">ما طلع زر، أو ما صار شي؟ اضغط العلامة اللي جنب عنوان الموقع (أو فوق بنافذة البرنامج)، خلّ المايكروفون أو الكاميرا «سماح»، وبعدين «جرّب مرة ثانية».</p>
+<div class="row"><button class="go" id="mfagain" data-en="Try again">جرّب مرة ثانية</button></div>
+<p data-en="Still nothing: in Windows Settings open Privacy, then Microphone, and turn it on.">ولو ما نفع: إعدادات ويندوز ← الخصوصية ← الميكروفون، وشغّله.</p></dialog>
+
+<dialog id="installhelp" aria-labelledby="h-in"><div class="top"><h2 id="h-in" data-en="Install on your computer">ثبّتها على الكمبيوتر</h2><button data-close>إغلاق</button></div>
+<p data-en="Edge: press the three dots at the top, then Apps, then Install this site as an app.">في Edge: اضغط ⋯ فوق، بعدين «التطبيقات»، بعدين «تثبيت هذا الموقع كتطبيق».</p>
+<p data-en="Chrome: press the three dots, then Cast, save and share, then Install page as app.">في Chrome: اضغط ⋮ ثم «إرسال وحفظ ومشاركة» ثم «تثبيت الصفحة كتطبيق».</p>
+<p data-en="iPhone: press Share, then Add to Home Screen.">في الآيفون: زر المشاركة، بعدين «إضافة إلى الشاشة الرئيسية».</p>
+<p data-en="If it asks, tick Create desktop shortcut.">وإذا سألك، علّم على «إنشاء اختصار على سطح المكتب».</p></dialog>
+
+<style>#mfbtn>*{width:220px;height:48px;color:#2e1a2b;background-color:#ffc857;font-size:16px}</style>
 
 <dialog id="settings" aria-labelledby="h-s"><div class="top"><h2 id="h-s">الإعدادات</h2><button data-close>إغلاق</button></div>
 <fieldset><legend>اللغة</legend><div class="row"><button data-lang="ar" lang="ar">العربية</button><button data-lang="en" lang="en">English</button></div></fieldset>
@@ -1670,7 +1688,15 @@ let asking=false;
 async function toggle(kind){wake();if(asking)return;const on=tracks(kind);if(on.length){on.forEach(t=>{t.stop();mine.removeTrack(t)});if(kind==='audio'){ear?.src.disconnect();ear=null}$('mmsg').textContent='';return media()}
   asking=true;try{const s=await navigator.mediaDevices.getUserMedia(kind==='audio'?{audio:{echoCancellation:true,noiseSuppression:true}}:{video:{width:{ideal:320},height:{ideal:240},facingMode:'user'}});mine??=new MediaStream();for(const t of s.getTracks()){mine.addTrack(t);t.onended=media}
     if(kind==='audio'&&ac){const src=ac.createMediaStreamSource(s),an=ac.createAnalyser();an.fftSize=512;src.connect(an);ear={src,an}}$('mmsg').textContent=kind==='audio'?L('تكلّم، وتطلع علامة خضراء جنب راسك.'):'';media()}
-  catch(e){const m=L(kind==='audio'?'المايك':'الكام')+L(e.name==='NotFoundError'?' مو موجود على جهازك.':' ما اشتغل. اسمح له من إعدادات المتصفح.');$('mmsg').textContent=m;if(!$('mine').open)say(me,m,5)}finally{asking=false}}
+  catch(e){const m=L(kind==='audio'?'المايك':'الكام')+L(e.name==='NotFoundError'?' مو موجود على جهازك.':' ما اشتغل. اسمح له من إعدادات المتصفح.');$('mmsg').textContent=m;if(e.name==='NotAllowedError')askAgain(kind);else if(!$('mine').open)say(me,m,5)}finally{asking=false}}
+// Newer Chrome and Edge have their own button that can ask again even after "Block"
+let fixKind='audio';
+function askAgain(kind){fixKind=kind;const box=$('mfbtn'),mic=kind==='audio';box.replaceChildren();
+  if(window[mic?'HTMLMicrophoneElement':'HTMLCameraElement']){const el=document.createElement(mic?'microphone':'camera');el.lang=S.lang;el.addEventListener('track',()=>{el.track?.stop();allowed()});box.append(el)}
+  open('micfix')}
+function allowed(){if(!$('micfix').open)return;$('micfix').close();if(!tracks(fixKind).length)toggle(fixKind)}
+for(const name of['microphone','camera'])navigator.permissions?.query({name}).then(p=>p.addEventListener('change',()=>{if(p.state==='granted'&&(name==='microphone')===(fixKind==='audio'))allowed()})).catch(()=>{});
+$('mfagain').onclick=()=>{$('micfix').close();toggle(fixKind)};
 function listen(){if(!ear)return;ear.an.getFloatTimeDomainData(wave);let q=0;for(const v of wave)q+=v*v;if(Math.sqrt(q/512)>.018)heard=performance.now();me.talking=performance.now()-heard<450}
 
 /* ---------- rooms: movement goes through the host, voice and video go person to person ---------- */
@@ -1700,11 +1726,13 @@ function redial(keep){if(!net?.live)return;if(!keep){for(const c of net.out.valu
 function answer(c,n=0){const a=team.find(q=>q.id===c.peer);if(!a){if(n<20&&net)setTimeout(()=>answer(c,n+1),250);else c.close();return} // only people in the room
   c.on('stream',s=>{if(c.metadata?.screen)return screenIn(a,s);const v=lens(a);if(v.srcObject!==s)v.srcObject=s;v.play().catch(()=>{})});c.answer()}
 function room(){const on=!!net?.live;$('lobby').hidden=on;$('inroom').hidden=!on;$('code').textContent=on?(net.hall?hallName(net.hall):net.code):'';$('copylink').hidden=!!net?.hall||!!window.claude||!location.protocol.startsWith('http');$('make').disabled=!!net;$('join').lastElementChild.disabled=$('hmake').disabled=$('hjoin').lastElementChild.disabled=!!net;if(on&&!$('home').hidden&&net.fresh){net.fresh=false;enter();if(net.hall)toast(bt('دخلت ','You are in ')+hallName(net.hall));else if(net.host)open('crew')}media();if($('crew').open)crew()}
-function leave(msg=''){const n=net;if(!n)return;clearInterval(n.loop);clearTimeout(n.late);G=null;Q=null;seeP(null);if(me.i){net=null;endI('left')}run5=null;I=null;for(const a of others())drop(a.id);net=null;hub=freshHub();cur='t0';me.v='v0';seeView(null);if(!$('mafia').hidden||!$('party').hidden||!$('isle').hidden)show('office');hubSig='';hubUI();drawMsgs();badge();n.peer?.destroy();if(ownBoard!==null){S.board=ownBoard;ownBoard=null;ink();save()}note(msg);room();if(msg&&!$('crew').open&&$('home').hidden)say(me,msg,6)}
+function leave(msg=''){const n=net;if(!n)return;n.loop?.();clearTimeout(n.late);G=null;Q=null;seeP(null);if(me.i){net=null;endI('left')}run5=null;I=null;for(const a of others())drop(a.id);net=null;hub=freshHub();cur='t0';me.v='v0';seeView(null);if(!$('mafia').hidden||!$('party').hidden||!$('isle').hidden)show('office');hubSig='';hubUI();drawMsgs();badge();n.peer?.destroy();if(ownBoard!==null){S.board=ownBoard;ownBoard=null;ink();save()}note(msg);room();if(msg&&!$('crew').open&&$('home').hidden)say(me,msg,6)}
+function ticker(fn,ms){try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),'+ms+')'],{type:'text/javascript'})));w.onmessage=fn;return()=>w.terminate()}catch{const i=setInterval(fn,ms);return()=>clearInterval(i)}}
+const roomy=c=>!(c.dataChannel?.bufferedAmount>8192);
 function begin(){net.live=true;net.tries=0;clearTimeout(net.late);ownBoard=S.board;note('');hub.log=[];G=null;Q=null;I=null;seeP(null);seeView(null);
-  net.loop=setInterval(()=>{if(!net)return;const now=Date.now(),s=state();
-    if(net.host){for(const a of others())if(now-a.seen>15000){net.conns.get(a.id)?.close();net.conns.delete(a.id);drop(a.id)}cast({k:'all',l:[[net.peer.id,s],...[...net.raw].filter(([id])=>net.conns.has(id))]})}
-    else{const j=JSON.stringify(s);if(net.up.open&&(j!==net.was||now-net.sent>1000)){net.up.send({k:'s',s});net.was=j;net.sent=now}if(now-net.seen>15000)net.hall?again(net,false,300+Math.random()*1500):leave('انقطع الاتصال بالغرفة.')}},100);room()}
+  net.loop=ticker(()=>{if(!net)return;const now=Date.now(),s=state();
+    if(net.host){for(const a of others())if(now-a.seen>15000){net.conns.get(a.id)?.close();net.conns.delete(a.id);drop(a.id)}const l=[[net.peer.id,s],...[...net.raw].filter(([id])=>net.conns.has(id))],j=JSON.stringify(l);if(j!==net.was||now-net.sent>1000){let all=true;for(const c of net.conns.values())if(c.open){if(roomy(c))c.send({k:'all',l});else all=false}net.was=all?j:'';net.sent=now}}
+    else{const j=JSON.stringify(s);if(net.up.open&&(j!==net.was||now-net.sent>1000)&&roomy(net.up)){net.up.send({k:'s',s});net.was=j;net.sent=now}if(now-net.seen>15000)net.hall?again(net,false,300+Math.random()*1500):leave('انقطع الاتصال بالغرفة.')}},100);room()}
 /* rooms that are always there: the first one in quietly hosts it, and another takes over if they leave */
 const HALLS=[['الديوانية','The diwaniya'],['غرفة السوالف','Chat room'],['غرفة الألعاب','Games room'],['غرفة الدراسة','Study room'],['غرفة الربع','Friends room']],hallN=[],hallId=i=>'m7d-hall'+i,hallName=i=>bt(...HALLS[i-1]);
 let hallWait=0,probe=null;
@@ -1875,6 +1903,10 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('di
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}));
 $('add').onsubmit=e=>{e.preventDefault();const v=$('task').value.trim();if(!v)return;S.tasks.unshift({t:v,d:false});gone=null;$('task').value='';S.draft='';tasks()};
 $('pname').oninput=$('hname').oninput=e=>{S.name=e.target.value.trim()||'أنا';$(e.target.id==='pname'?'hname':'pname').value=e.target.value;save()};
+let installer=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e});
+addEventListener('appinstalled',()=>{installer=null;$('install').hidden=true;toast(bt('تثبّتت. تلقاها ببرامج الكمبيوتر.','Installed. Find it with your programs.'))});
+$('install').hidden=matchMedia('(display-mode: standalone)').matches;
+$('install').onclick=()=>{if(!installer)return open('installhelp');const p=installer;installer=null;p.prompt()};
 $('go').onclick=()=>{wake();enter()};$('tohome').onclick=()=>home(true);$('hlook').onclick=()=>open('look');$('hmake').onclick=()=>connect();$('hjoin').onsubmit=e=>{e.preventDefault();$('joincode').value=$('hcode').value;$('join').requestSubmit()};$('file').onchange=e=>{upload(e.target.files[0]);e.target.value=''};$('orig').onclick=()=>{S.pics=S.pics.map((p,i)=>i===slot?null:p);hang(slot);save();frames();$('pmsg').textContent=L('رجعت الصورة الأصلية.')};
 $('task').oninput=e=>{S.draft=e.target.value};
 $('undo').onclick=()=>{if(gone)S.tasks.splice(gone[0],0,gone[1]);gone=null;tasks()};
